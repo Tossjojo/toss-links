@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>toss_jojo — Tous mes réseaux</title>
+  <meta name="description" content="Retrouve tous mes réseaux : Twitch, Instagram, Twitter/X et Discord." />
+  <meta property="og:title" content="toss_jojo — Tous mes réseaux" />
+  <meta property="og:description" content="Retrouve tous mes réseaux : Twitch, Instagram, Twitter/X et Discord." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <meta name="theme-color" content="#7c3aed" />
+  <style>
+    /* ===== Reset minimal ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:#0a0a0f;color:#e5e7eb;overflow-x:hidden}
+
+    /* ===== Animated neon background ===== */
+    .bg{
+      position:fixed;inset:0;z-index:-2;
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,.18), transparent 60%),
+                  radial-gradient(1000px 700px at 90% 20%, rgba(34,197,94,.12), transparent 60%),
+                  radial-gradient(900px 900px at 15% 85%, rgba(34,211,238,.16), transparent 60%),
+                  radial-gradient(700px 700px at 85% 80%, rgba(234,179,8,.12), transparent 60%),
+                  linear-gradient(180deg,#05050a 0%, #0b0b12 100%);
+      filter:saturate(1.1);
+    }
+    .scanlines{
+      position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;
+      background: repeating-linear-gradient(180deg, rgba(255,255,255,.12) 0px, rgba(255,255,255,.12) 1px, transparent 2px, transparent 4px);
+      mix-blend-mode:soft-light;
+      animation: flicker 6s infinite linear;
+    }
+    @keyframes flicker{ 0%,100%{opacity:.05} 50%{opacity:.09} }
+
+    /* ===== Layout ===== */
+    .container{max-width:720px;margin:0 auto;padding:32px 20px 56px}
+    header{display:flex;align-items:center;gap:16px;margin:24px 0 12px}
+    .avatar{width:72px;height:72px;border-radius:18px;background:#111;border:1px solid #26263a;box-shadow:0 0 24px rgba(124,58,237,.25), inset 0 0 24px rgba(12,12,24,.6);display:flex;align-items:center;justify-content:center}
+    .logo{
+      width:42px;height:42px;filter:drop-shadow(0 0 10px rgba(124,58,237,.65));
+    }
+    h1{font-size:28px;line-height:1.2;margin:0;font-weight:800;letter-spacing:.2px}
+    .tag{font-weight:700;color:#a78bfa;text-shadow:0 0 8px rgba(124,58,237,.9)}
+
+    /* ===== Card ===== */
+    .card{margin-top:22px;padding:18px;border-radius:18px;background:rgba(13,13,24,.54);backdrop-filter:blur(8px);border:1px solid rgba(99,102,241,.25);box-shadow:0 10px 30px rgba(2,6,23,.6), inset 0 0 32px rgba(99,102,241,.06)}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+    @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+
+    /* ===== Link buttons ===== */
+    .link{
+      --glow:#7c3aed; /* default purple */
+      display:flex;align-items:center;gap:12px;padding:16px 16px;border-radius:14px;text-decoration:none;color:#f3f4f6;font-weight:800;letter-spacing:.2px;background:#0f0f1a;border:1px solid rgba(124,58,237,.35);
+      box-shadow:0 0 0 0 rgba(124,58,237,.0), inset 0 0 24px rgba(124,58,237,.08);
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .link:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(124,58,237,.25), 0 0 24px var(--glow);}
+    .link svg{width:24px;height:24px;filter:drop-shadow(0 0 6px var(--glow))}
+    .link small{opacity:.8;font-weight:600}
+    .sub{font-size:12px;display:block;margin-top:2px;opacity:.8;font-weight:600}
+
+    /* Brand variants */
+    .twitch{--glow:#7c3aed;border-color:rgba(124,58,237,.5)}
+    .instagram{--glow:#fb00ff;border-image:linear-gradient(45deg,#f59e0b,#ef4444,#a855f7,#06b6d4) 1;border-style:solid;border-width:1px;background:linear-gradient(145deg, rgba(17,17,26,.85), rgba(15,15,24,.85));}
+    .twitter{--glow:#ffffff;border-color:rgba(255,255,255,.35)}
+    .discord{--glow:#5865f2;border-color:rgba(88,101,242,.5)}
+
+    /* Footer */
+    footer{margin-top:28px;opacity:.8;text-align:center;font-size:12px}
+    .copywrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+    .ghost{background:transparent;border:1px dashed rgba(148,163,184,.35);color:#cbd5e1;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+    .ghost:hover{border-color:#a78bfa;color:#fff}
+    .hint{opacity:.75}
+
+    /* Accent underline */
+    .underline{background:linear-gradient(90deg,rgba(124,58,237,.9),rgba(34,211,238,.9),rgba(234,179,8,.9));height:2px;border-radius:999px;margin:10px 0 2px;width:120px}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="scanlines"></div>
+
+  <main class="container">
+    <header>
+      <div class="avatar" aria-hidden="true">
+        <!-- Simple controller icon -->
+        <svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 15h10l1.5 2H20a3 3 0 0 0 3-3v-1a7 7 0 0 0-7-7H8A7 7 0 0 0 1 13v1a3 3 0 0 0 3 3h1.5L7 15zm2-3H7v-2h2V8h2v2h2v2h-2v2H9v-2zm8-2.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+        </svg>
+      </div>
+      <div>
+        <h1><span class="tag">toss_jojo</span> — tous mes réseaux</h1>
+        <div class="underline"></div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Liens principaux">
+      <div class="grid">
+        <!-- Twitch -->
+        <a class="link twitch" href="https://twitch.tv/toss_jojo" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h17v11.5l-5 4.5h-4l-2.5 2.5H7v-2.5H4V3zm5 12h2v-5H9v5zm5 0h2v-5h-2v5z"/></svg>
+          <div>
+            Twitch
+            <small class="sub">twitch.tv/toss_jojo</small>
+          </div>
+        </a>
+        
+        <!-- Instagram (remplace l'URL ci-dessous) -->
+        <a class="link instagram" href=https://www.instagram.com/toss_jojo/ target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+          <div>
+            Instagram
+            <small class="sub">instagram.com/TON_PSEUDO</small>
+          </div>
+        </a>
+
+        <!-- Twitter/X (remplace l'URL ci-dessous) -->
+        <a class="link twitter" href=https://x.com/Toss_jojo target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h6.9l3.2 4.7L17.5 3H21l-7 8.4L21 21h-6.9l-3.3-4.9L6.5 21H3l7.4-8.6L3 3z"/></svg>
+          <div>
+            Twitter / X
+            <small class="sub">x.com/TON_PSEUDO</small>
+          </div>
+        </a>
+
+        <!-- Discord (remplace l'invite ci-dessous) -->
+        <a class="link discord" href=https://discord.gg/SkgeAj3v target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 5.3A16.5 16.5 0 0 0 15.6 4l-.3.6a14.8 14.8 0 0 1 3.6 1.3c-1.6-.8-3.3-1.3-5-1.6-.5 0-1 0-1.5 0-3 .1-5.8 1.1-8.1 2.8 1.4-.7 3-1.2 4.5-1.5L8.5 4A16.5 16.5 0 0 0 3.7 5.3 12 12 0 0 0 1 13.4C1 18.6 4.7 22 10.5 22l1.3-1.6h.4L13.5 22C19.3 22 23 18.6 23 13.4c0-3.2-1.1-5.9-2.7-8.1zM9.5 15.3c-.8 0-1.5-.8-1.5-1.9s.7-1.9 1.5-1.9 1.5.8 1.5 1.9-.7 1.9-1.5 1.9zm5 0c-.8 0-1.5-.8-1.5-1.9s.7-1.9 1.5-1.9 1.5.8 1.5 1.9-.7 1.9-1.5 1.9z"/></svg>
+          <div>
+            Discord
+            <small class="sub">discord.gg/TON_INVITE</small>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="copywrap">
+        <button class="ghost" id="copyLink">Copier le lien de cette page</button>
+        <button class="ghost" id="shareBtn">Partager…</button>
+      </div>
+      <p class="hint">Astuce : remplace les URLs Instagram/X/Discord dans le code pour les tiennes, puis héberge sur GitHub Pages, Netlify ou Vercel.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Copier l'URL de la page
+    const copyBtn = document.getElementById('copyLink');
+    copyBtn?.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = 'Lien copié ✅';
+        setTimeout(()=>copyBtn.textContent='Copier le lien de cette page', 1800);
+      }catch(e){
+        alert('Impossible de copier automatiquement. Copie manuelle : ' + location.href);
+      }
+    });
+
+    // Partage natif si dispo
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn?.addEventListener('click', async () => {
+      if(navigator.share){
+        try{await navigator.share({title: 'toss_jojo — tous mes réseaux', url: location.href});}catch(e){}
+      }else{
+        alert('Partage non supporté sur cet appareil. Utilise le bouton \"Copier le lien\".');
+      }
+    });
+  </script>
+</body>
+</html>
